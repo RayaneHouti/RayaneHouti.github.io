@@ -158,7 +158,7 @@ function exec(cmd) {
     const resolved = shortcuts[key] || key;
 
     resetDelay();
-    line(`root@enayar:~# ${cmd}`, 't-cmd');
+    line(`root@Rayane:~# ${cmd}`, 't-cmd');
 
     if (COMMANDS[resolved]) {
         cmdLabel.textContent = resolved;
@@ -179,9 +179,11 @@ let histIdx = -1;
 input.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
         const val = input.value.trim();
-        if (val) { history.push(val);
+        if (val) {
+            history.push(val);
             histIdx = history.length;
-            exec(val); }
+            exec(val);
+        }
         input.value = '';
     } else if (e.key === 'ArrowUp') {
         e.preventDefault();
@@ -189,8 +191,10 @@ input.addEventListener('keydown', e => {
     } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         if (histIdx < history.length - 1) input.value = history[++histIdx];
-        else { histIdx = history.length;
-            input.value = ''; }
+        else {
+            histIdx = history.length;
+            input.value = '';
+        }
     }
 });
 
